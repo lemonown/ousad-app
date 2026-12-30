@@ -9,8 +9,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#eef1ee;--sf:#fff;--ink:#1d2b24;--mu:#5d6b64;--ln:#9fb0a6;--ac:#217346;--ai:#fff;--hd:#e3e8e5;--t1:#dbe9f7;--t2:#d3e8c6;--t3:#fde9b3;--rd:#c00000;--dg:#b42318}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--sf:#18211c;--ink:#e6efe9;--mu:#9baba1;--ln:#3b4a42;--ac:#4cc183;--ai:#04170d;--hd:#243029;--t1:#1d3247;--t2:#26401f;--t3:#47391a;--rd:#ff8a80;--dg:#ff8a80}}
-:root[data-theme="dark"]{--bg:#101613;--sf:#18211c;--ink:#e6efe9;--mu:#9baba1;--ln:#3b4a42;--ac:#4cc183;--ai:#04170d;--hd:#243029;--t1:#1d3247;--t2:#26401f;--t3:#47391a;--rd:#ff8a80;--dg:#ff8a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--sf:#18211c;--ink:#e6efe9;--mu:#9bab a1;--ln:#3b4a42;--ac:#4cc183;--ai:#04170d;--hd:#243029;--t1:#1d3247;--t2:#26401f;--t3:#47391a;--rd:#ff8a80;--dg:#ff8a80}}
+:root[data-theme="dark"]{--bg:#101613;--sf:#18211c;--ink:#e6efe9;--mu:#9bab a1;--ln:#3b4a42;--ac:#4cc183;--ai:#04170d;--hd:#243029;--t1:#1d3247;--t2:#26401f;--t3:#47391a;--rd:#ff8a80;--dg:#ff8a80}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali","Nirmala UI","Kalpurush",system-ui,sans-serif}
 .w{max-width:980px;margin:0 auto;padding:10px 10px 90px}
@@ -61,13 +61,15 @@ table.xl{border-collapse:collapse;width:100%;min-width:640px}
 <div class="top"><h1>💊 ঔষধের হিসাব</h1><div style="display:flex;gap:8px"><button class="ic" id="gr" type="button" aria-label="সেটিংস">⚙</button><button class="ic" id="th" type="button" aria-label="থিম">🌓</button></div></div>
 <p class="sub" id="st">লোড হচ্ছে…</p>
 
-<section class="card" id="sc" hidden><h3>আপনার গুগল শিটের সাথে যুক্ত করুন</h3>
-<label class="f"><span>Apps Script Web app লিংক</span><input id="cu" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+<section class="card" id="sc" hidden><h3>🔐 প্রবেশ করুন</h3>
+<p class="mu">মালিকের দেওয়া গোপন কোড দিন। প্রথমবার নিজের নামও লিখুন। প্রত্যেকের তালিকা আলাদা থাকে।</p>
 <label class="f"><span>গোপন কোড</span><input id="ck" type="password" autocomplete="off"></label>
-<div class="r2" style="margin-bottom:10px"><button class="btn" id="cs" type="button">সংরক্ষণ ও সিংক</button><button class="btn alt" id="cn" type="button">এখনই সিংক</button></div>
+<label class="f"><span>আপনার নাম</span><input id="cnm" autocomplete="off"></label>
+<div class="r2" style="margin-bottom:10px"><button class="btn" id="cs" type="button">প্রবেশ ও সিংক</button><button class="btn alt" id="cn" type="button">এখনই সিংক</button></div>
 <button class="btn alt full" id="bkb" type="button" style="margin-bottom:8px">এখনই Drive-এ ব্যাকআপ</button>
 <button class="btn alt full" id="rst" type="button">⏪ তারিখ অনুযায়ী ব্যাকআপ থেকে ফিরিয়ে আনুন</button>
-<div id="rsb" hidden style="margin-top:8px"><select id="rsl"></select><button class="btn full" id="rsg" type="button" style="margin-top:6px">এই ব্যাকআপ ফিরান</button></div></section>
+<div id="rsb" hidden style="margin-top:8px"><select id="rsl"></select><button class="btn full" id="rsg" type="button" style="margin-top:6px">এই ব্যাকআপ ফিরান</button></div>
+<button class="btn alt full" id="lo" type="button" style="margin-top:8px">বের হন / অন্য কোড দিন</button></section>
 
 <div class="tb"><select id="tP" aria-label="কার ঔষধ"></select><input id="tN" placeholder="নাম লিখুন" hidden><input id="tT" placeholder="শিরোনাম"><input id="tD" type="date" aria-label="তারিখ"></div>
 <div class="tb"><input id="tDy" inputmode="numeric" placeholder="দিন" style="max-width:90px"><button class="btn alt" id="tAp" type="button">সব সারিতে এই দিন</button>
@@ -103,7 +105,7 @@ function wd(n){var t=Math.round(n),p=0,o=[];
 [[1e7,'কোটি'],[1e5,'লক্ষ'],[1e3,'হাজার'],[100,'শত']].forEach(function(u){var q=Math.floor(t/u[0]);if(q&&q<100){o.push(W[q]+' '+u[1]);t-=q*u[0]}});
 if(t&&t<100)o.push(W[t]);var r=o.join(' ');if(r)r+=' টাকা';if(p)r+=(r?' ও ':'')+W[p]+' পয়সা';return(r||'শূন্য টাকা')+' মাত্র'}
 var PL=['নিজের','মায়ের','স্ত্রীর','লিমনের'],POPT=['নিজের ঔষধ','মায়ের ঔষধ','স্ত্রীর ঔষধ','লিমনের ঔষধ','অন্য — নাম লিখুন'];
-var S={lists:[],cur:'',theme:'',su:0,dead:{}},CFG={url:'',key:'',linked:false},LK='hisab-v1',ready=false,dirty=false,touched=false,busy=false,tm,bt,ver=0,snap={},ssnap='',MD=null,MR=[],PS=[];
+var S={lists:[],cur:'',theme:'',su:0,dead:{}},CFG={key:'',name:'',linked:false},LK='hisab-cfg',API='https://script.google.com/macros/s/AKfycbz6KT3QjpMp9PDwJA3Yxu1IsaDIRlIq0WVQ0V8IFsAB-xbpjxlcgZKOyVypl0VNqCay/exec',ready=false,dirty=false,touched=false,busy=false,tm,bt,ver=0,snap={},ssnap='',MD=null,MR=[],PS=[];
 var PF={p:true,c:true,w:true,d:true};
 var $=function(i){return document.getElementById(i)};
 function uid(){return Math.random().toString(36).slice(2,9)}
@@ -150,15 +152,21 @@ function mergeD(r){var dead=Object.assign({},S.dead);Object.keys(r.dead||{}).for
 var m={};S.lists.concat(r.lists||[]).forEach(function(x){var o=m[x.id];if(!o||(x.u||0)>(o.u||0))m[x.id]=x});
 S.lists=Object.keys(m).map(function(k){return m[k]}).filter(function(x){return !((dead[x.id]||0)>(x.u||0))});
 if((r.su||0)>(S.su||0)){S.theme=r.theme||'';S.su=r.su}S.dead=dead}
-function persist(){try{localStorage.setItem(LK,JSON.stringify({d:{lists:S.lists,theme:S.theme,su:S.su,dead:S.dead,cur:S.cur},dirty:dirty,t:touched,cfg:CFG}))}catch(e){}}
+function hid(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'n'+(h>>>0).toString(36)}
+function sk(key){return 'hisab-d-'+hid(key||'')}
+function persist(){try{localStorage.setItem(sk(CFG.key),JSON.stringify({d:{lists:S.lists,theme:S.theme,su:S.su,dead:S.dead,cur:S.cur},dirty:dirty,t:touched}));localStorage.setItem(LK,JSON.stringify(CFG))}catch(e){}}
+function readStore(){var r=null;try{r=JSON.parse(localStorage.getItem(sk(CFG.key)))}catch(e){}
+S.lists=[];S.theme='';S.su=0;S.dead={};S.cur='';dirty=false;touched=false;
+if(r&&r.d){S.lists=r.d.lists||[];S.theme=r.d.theme||'';S.su=r.d.su||0;S.dead=r.d.dead||{};S.cur=r.d.cur||'';dirty=!!r.dirty;touched=!!r.t}
+if(!S.lists.length){var n=newList();S.lists.push(n);S.cur=n.id}}
 function setStatus(t){$('st').textContent=t}
-function status(){setStatus(!CFG.url?'ℹ শুধু এই ডিভাইসে সংরক্ষিত। ⚙ চেপে গুগল শিট যুক্ত করুন':!navigator.onLine?'⚠ অফলাইন — বদল জমা আছে, নেট পেলে সিংক হবে':dirty?'সিংক বাকি…':'✓ আপনার গুগল শিটে সংরক্ষিত')}
+function status(){setStatus(!CFG.key?'ℹ শুধু এই ডিভাইসে সংরক্ষিত। ⚙ চেপে গোপন কোড দিয়ে প্রবেশ করুন':!navigator.onLine?'⚠ অফলাইন — বদল জমা আছে, নেট পেলে সিংক হবে':dirty?'সিংক বাকি…':'✓ '+(CFG.name||'')+' · গুগল শিটে সংরক্ষিত')}
 function save(){if(!ready)return;if(!detect())return;dirty=true;touched=true;persist();status();clearTimeout(tm);tm=setTimeout(sync,1500)}
-function api(a,x){return fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.key,action:a},x||{}))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ব্যর্থ');return j})}
+function api(a,x){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.key,action:a},x||{}))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ব্যর্থ');return j})}
 function theme(){var r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');$('th').textContent=S.theme==='dark'?'🌙':S.theme==='light'?'☀️':'🌓'}
 function init(){theme();render();ready=true;status()}
 function applyS(r){S.lists=r.lists||[];S.theme=r.theme||'';S.su=r.su||0;S.dead=r.dead||{};snapAll();dirty=false;ready=false;init()}
-function sync(){if(!CFG.url||!CFG.key||!navigator.onLine||busy||!ready)return;busy=true;setStatus('সিংক হচ্ছে…');if(detect())persist();var v0=ver;
+function sync(){if(!CFG.key||!navigator.onLine||busy||!ready)return;busy=true;setStatus('সিংক হচ্ছে…');if(detect())persist();var v0=ver;
 api('get').then(function(j){var r=j.data||{},first=!CFG.linked,has=(r.lists||[]).length;
 if(first&&has&&(!touched||!confirm('এই ডিভাইসের তালিকা দিয়ে গুগল শিটের তালিকা বদলে দেবেন?\n\nOK = এই ডিভাইসের তালিকা রাখুন\nCancel = গুগল শিটের তালিকা নিন'))){applyS(r);return}
 var pre=sigD(dobj());mergeD(r);snapAll();if(sigD(dobj())!==pre){ready=false;init()}
@@ -199,12 +207,12 @@ $('bDel').addEventListener('click',function(){var b=this;if(b.dataset.s){S.lists
 function localSug(q){var seen={},out=[];S.lists.forEach(function(L){L.rows.forEach(function(r){if(!r.name||seen[r.name.toLowerCase()])return;var s=fz(q,r.name);if(s>0){seen[r.name.toLowerCase()]=1;out.push({s:s,name:r.name,unit:num(r.price)||0,per:r.per,tag:'সেভ করা · '+plabel(L)})}})});out.sort(function(a,b){return b.s-a.s});return out.slice(0,5)}
 function showRes(){$('mrs').innerHTML=MR.length?MR.map(function(x,i){return '<button type="button" class="rs" data-i="'+i+'"><span>'+esc(x.name)+'<br><small>'+esc([x.tag||'',x.form||'',x.mfr||''].filter(Boolean).join(' · '))+'</small></span><b>'+(x.unit?'৳'+tb(x.unit):'দাম নেই')+'</b></button>'}).join(''):'<div class="mu">কিছু পাওয়া যায়নি। নিচের বোতামে MedEx খুলে দাম দেখুন।</div>'}
 var qt;
-function search(){var q=tidy($('mq').value);MR=q.length>=2?localSug(q):[];showRes();clearTimeout(qt);if(q.length<3||!CFG.url||!navigator.onLine)return;
+function search(){var q=tidy($('mq').value);MR=q.length>=2?localSug(q):[];showRes();clearTimeout(qt);if(q.length<3||!CFG.key||!navigator.onLine)return;
 qt=setTimeout(function(){api('fuzzy',{q:q}).then(function(j){if(tidy($('mq').value)!==q)return;var have={};MR.forEach(function(x){have[x.name.toLowerCase()]=1});(j.rows||[]).forEach(function(x){if(!have[x.name.toLowerCase()])MR.push(Object.assign({tag:'ডেটাসেট'},x))});showRes()},function(){})},650)}
 function openMd(rid){MD=rid;var r=rowOf(rid);$('mq').value=r.name;$('mp').value=bn(r.price);$('md').hidden=false;search();setTimeout(function(){$('mq').focus()},50)}
 $('mq').addEventListener('input',search);
 $('mrs').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var x=MR[+b.dataset.i];$('mq').value=x.name;if(x.unit)$('mp').value=tb(x.unit);toast(x.unit?'দাম বসেছে — ঠিক থাকলে "ঠিক আছে" চাপুন':'দাম পাওয়া যায়নি, নিজে লিখুন')});
-$('mLive').addEventListener('click',function(){var q=tidy($('mq').value);if(!q){toast('আগে নাম লিখুন');return}if(!CFG.url||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}$('mrs').innerHTML='<div class="mu">MedEx থেকে আনা হচ্ছে…</div>';
+$('mLive').addEventListener('click',function(){var q=tidy($('mq').value);if(!q){toast('আগে নাম লিখুন');return}if(!CFG.key||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}$('mrs').innerHTML='<div class="mu">MedEx থেকে আনা হচ্ছে…</div>';
 api('live',{q:q}).then(function(j){MR=(j.rows||[]).map(function(x){return Object.assign({tag:'MedEx'},x)});showRes();if(!MR.length)toast(j.note||'পাওয়া যায়নি')},function(e){showRes();toast('আনা যায়নি: '+e.message)})});
 $('mWin').addEventListener('click',function(){var q=tidy($('mq').value);if(!q){toast('আগে নাম লিখুন');return}window.open('https://medex.com.bd/search?search='+encodeURIComponent(q.split(/[-\d]/)[0].trim()),'medex','width=480,height=700,scrollbars=yes,resizable=yes')});
 $('mOk').addEventListener('click',function(){var r=rowOf(MD);if(!r)return;r.name=tidy($('mq').value);var p=$('mp').value.trim();if(p!=='')r.price=num(p);if(r.per==='')r.per=1;if(r.days===''){r.days=cl().days}calc(r);$('md').hidden=true;render();save()});
@@ -238,18 +246,19 @@ $('pp').hidden=true;setTimeout(function(){window.print()},50)});
 // ---------- সেটিংস, ব্যাকআপ ----------
 $('gr').addEventListener('click',function(){$('sc').hidden=!$('sc').hidden});
 $('th').addEventListener('click',function(){S.theme=S.theme===''?'light':S.theme==='light'?'dark':'';theme();toast(S.theme==='dark'?'ডার্ক মোড':S.theme==='light'?'ডে মোড':'স্বয়ংক্রিয় মোড');save()});
-$('cs').addEventListener('click',function(){CFG.url=$('cu').value.trim();CFG.key=$('ck').value.trim();CFG.linked=false;persist();status();sync();toast('সংরক্ষিত')});
-$('cn').addEventListener('click',function(){if(!CFG.url){toast('আগে লিংক ও কোড দিন');return}sync()});
-$('bkb').addEventListener('click',function(){if(!CFG.url||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('backup').then(function(){toast('ব্যাকআপ হয়েছে')},function(){toast('ব্যাকআপ হয়নি')})});
-$('rst').addEventListener('click',function(){if(!CFG.url||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('blist').then(function(j){$('rsl').innerHTML=j.list.map(function(b){return '<option value="'+b.id+'">'+b.name.replace(/-(\d\d)$/,' · $1 টা')+'</option>'}).join('')||'<option value="">কোনো ব্যাকআপ নেই</option>';$('rsb').hidden=false},function(e){toast('তালিকা আনা যায়নি: '+e.message)})});
+$('cs').addEventListener('click',function(){var k=$('ck').value.trim(),nm=$('cnm').value.trim();if(!k){toast('গোপন কোড লিখুন');return}setStatus('যাচাই হচ্ছে…');
+api('login',{key:k,name:nm}).then(function(j){if(k!==CFG.key){persist();var had=!!CFG.key;CFG.key=k;CFG.linked=false;if(had)readStore()}
+CFG.name=j.name||nm;$('cnm').value=CFG.name;persist();snapAll();ready=false;init();$('sc').hidden=true;toast('স্বাগতম'+(CFG.name?', '+CFG.name:''));sync()},function(e){status();toast(e.message||'প্রবেশ করা যায়নি')})});
+$('cn').addEventListener('click',function(){if(!CFG.key){toast('আগে গোপন কোড দিয়ে প্রবেশ করুন');return}sync()});
+$('lo').addEventListener('click',function(){if(!CFG.key)return;persist();CFG.key='';CFG.name='';CFG.linked=false;readStore();persist();$('ck').value='';$('cnm').value='';snapAll();ready=false;init();toast('বের হয়েছেন। এখন শুধু এই ডিভাইসে চলবে')});
+$('bkb').addEventListener('click',function(){if(!CFG.key||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('backup').then(function(){toast('ব্যাকআপ হয়েছে')},function(){toast('ব্যাকআপ হয়নি')})});
+$('rst').addEventListener('click',function(){if(!CFG.key||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('blist').then(function(j){$('rsl').innerHTML=j.list.map(function(b){return '<option value="'+b.id+'">'+b.name.replace(/-(\d\d)$/,' · $1 টা')+'</option>'}).join('')||'<option value="">কোনো ব্যাকআপ নেই</option>';$('rsb').hidden=false},function(e){toast('তালিকা আনা যায়নি: '+e.message)})});
 $('rsg').addEventListener('click',function(){var id=$('rsl').value;if(!id||!confirm('এই ব্যাকআপের তালিকা ফিরিয়ে আনবেন? এখনকার তালিকা বদলে যাবে।'))return;
 api('bget',{id:id}).then(function(j){return api('get').then(function(c){var b=j.data,now=Date.now(),keep={};(b.lists||[]).forEach(function(x){x.u=now;keep[x.id]=1});var dead={};[].concat(S.lists,c.data.lists||[]).forEach(function(x){if(!keep[x.id])dead[x.id]=now});
 S.lists=b.lists||[];S.theme=b.theme||'';S.su=now;S.cur='';S.dead=Object.assign({},S.dead,dead);snapAll();ready=false;init();dirty=true;touched=true;persist();sync()})}).then(function(){toast('ফিরিয়ে আনা হয়েছে')},function(e){toast('ফিরানো যায়নি: '+e.message)})});
 
-function load(){var r=null;try{r=JSON.parse(localStorage.getItem(LK))}catch(e){}
-if(r&&r.d){S.lists=r.d.lists||[];S.theme=r.d.theme||'';S.su=r.d.su||0;S.dead=r.d.dead||{};S.cur=r.d.cur||'';dirty=!!r.dirty;touched=!!r.t;CFG=r.cfg||CFG}
-if(!S.lists.length){var n=newList();S.lists.push(n);S.cur=n.id}
-$('cu').value=CFG.url;$('ck').value=CFG.key;snapAll();init();persist();sync()}
+function load(){try{var c=JSON.parse(localStorage.getItem(LK));if(c&&c.key!==undefined)CFG=Object.assign(CFG,c)}catch(e){}
+readStore();$('ck').value=CFG.key;$('cnm').value=CFG.name||'';snapAll();init();persist();if(!CFG.key)$('sc').hidden=false;sync()}
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 load();
 </script>
