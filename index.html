@@ -45,6 +45,7 @@ table.xl{border-collapse:collapse;width:100%;min-width:640px}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}.md[hidden]{display:none}
 .mc{background:var(--sf);width:100%;max-width:560px;border-radius:14px 14px 0 0;padding:14px;max-height:90vh;overflow:auto}
 @media(min-width:640px){.md{align-items:center}.mc{border-radius:14px}}
+#pp{z-index:55}#mm{z-index:55}
 .mc h3{margin:0 0 8px;font-size:1.05rem}.f{display:block;margin-bottom:8px}.f span{display:block;font-size:.78rem;color:var(--mu)}
 .rs{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:1px solid var(--ln);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}
 .rs small{color:var(--mu)}.rs b{white-space:nowrap}.r2{display:flex;gap:8px}.r2>*{flex:1;min-width:0}
@@ -71,9 +72,9 @@ table.xl{border-collapse:collapse;width:100%;min-width:640px}
 <div id="rsb" hidden style="margin-top:8px"><select id="rsl"></select><button class="btn full" id="rsg" type="button" style="margin-top:6px">এই ব্যাকআপ ফিরান</button></div>
 <button class="btn alt full" id="lo" type="button" style="margin-top:8px">বের হন / অন্য কোড দিন</button></section>
 
-<div class="tb"><select id="tP" aria-label="কার ঔষধ"></select><input id="tN" placeholder="নাম লিখুন" hidden><input id="tT" placeholder="শিরোনাম"><input id="tD" type="date" aria-label="তারিখ"></div>
+<div class="tb"><select id="tP" aria-label="কার ঔষধ"></select><input id="tT" placeholder="শিরোনাম"><input id="tD" type="date" aria-label="তারিখ"></div>
 <div class="tb"><input id="tDy" inputmode="numeric" placeholder="দিন" style="max-width:90px"><button class="btn alt" id="tAp" type="button">সব সারিতে এই দিন</button>
-<button class="btn alt" id="bPer" type="button">👤 ব্যক্তির ঔষধ</button><button class="btn" id="bPrint" type="button">🖨 প্রিন্ট</button><button class="btn alt" id="bCopy" type="button">📋 কপি</button><button class="btn alt" id="bDel" type="button">🗑</button></div>
+<button class="btn alt" id="bPer" type="button">👤 ব্যক্তির ঔষধ</button><button class="btn alt" id="bCombo" type="button">🛒 একসাথে</button><button class="btn" id="bPrint" type="button">🖨 প্রিন্ট</button><button class="btn alt" id="bCopy" type="button">📋 কপি</button><button class="btn alt" id="bDel" type="button">🗑</button></div>
 <div id="sh"></div>
 <button class="btn alt" id="addRow" type="button" style="margin-top:8px">＋ সারি যোগ করুন</button>
 </div>
@@ -96,6 +97,17 @@ table.xl{border-collapse:collapse;width:100%;min-width:640px}
 <label class="f"><input type="checkbox" id="fP"> দাম ও টাকার কলাম</label><label class="f"><input type="checkbox" id="fC"> কমিশন ও মোট বিল</label><label class="f"><input type="checkbox" id="fW"> কথায় লেখা</label><label class="f"><input type="checkbox" id="fD"> দিন ও প্রতিদিনের পরিমাণ কলাম</label>
 <div class="r2"><button class="btn" id="pGo" type="button">প্রিন্ট করুন</button><button class="btn alt" id="pcl" type="button">বাতিল</button></div></div></div>
 
+<div class="md" id="mm" hidden><div class="mc"><h3>✏ ব্যক্তির নাম বদলান / বাদ দিন</h3><div id="mml"></div>
+<div class="r2"><input id="mmN" placeholder="নতুন নাম"><button class="btn" id="mmA" type="button" style="flex:0 0 auto">যোগ</button></div><button class="btn alt full" id="mmX" type="button" style="margin-top:8px">বন্ধ</button></div></div>
+
+<div class="md" id="cmo" hidden><div class="mc"><h3>🛒 একসাথে কয়েকজনের তালিকা</h3>
+<p class="mu" style="margin:0 0 6px">যাদের তালিকা একসাথে কিনবেন তাদের টিক দিন। একই ঔষধ যোগ হয়ে এক লাইনে আসবে।</p>
+<div id="cml"></div><div class="r2" style="margin:6px 0"><button class="btn alt" id="cmAll" type="button">সব</button><button class="btn alt" id="cmNone" type="button">কোনোটি নয়</button></div>
+<div class="r2"><label class="f"><span>কমিশন %</span><input id="cmC" inputmode="decimal"></label><div class="f"><span>কপির লেখায়</span><label style="display:flex;gap:6px;align-items:center;min-height:38px"><input type="checkbox" id="cmP"> দামসহ</label></div></div>
+<div id="cmT"></div>
+<div class="r2" style="margin-top:8px"><button class="btn" id="cmPr" type="button">🖨 প্রিন্ট</button><button class="btn alt" id="cmCp" type="button">📋 কপি</button></div>
+<div class="r2" style="margin-top:6px"><button class="btn alt" id="cmSv" type="button">নতুন তালিকায় রাখুন</button><button class="btn alt" id="cmX" type="button">বন্ধ</button></div></div></div>
+
 <div id="pr"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -104,8 +116,8 @@ var W='শূন্য,এক,দুই,তিন,চার,পাঁচ,ছয�
 function wd(n){var t=Math.round(n),p=0,o=[];
 [[1e7,'কোটি'],[1e5,'লক্ষ'],[1e3,'হাজার'],[100,'শত']].forEach(function(u){var q=Math.floor(t/u[0]);if(q&&q<100){o.push(W[q]+' '+u[1]);t-=q*u[0]}});
 if(t&&t<100)o.push(W[t]);var r=o.join(' ');if(r)r+=' টাকা';if(p)r+=(r?' ও ':'')+W[p]+' পয়সা';return(r||'শূন্য টাকা')+' মাত্র'}
-var PL=['নিজের','মায়ের','স্ত্রীর','লিমনের'],POPT=['নিজের ঔষধ','মায়ের ঔষধ','স্ত্রীর ঔষধ','লিমনের ঔষধ','অন্য — নাম লিখুন'];
-var S={lists:[],cur:'',theme:'',su:0,dead:{}},CFG={key:'',name:'',linked:false},LK='hisab-cfg',API='https://script.google.com/macros/s/AKfycbz6KT3QjpMp9PDwJA3Yxu1IsaDIRlIq0WVQ0V8IFsAB-xbpjxlcgZKOyVypl0VNqCay/exec',ready=false,dirty=false,touched=false,busy=false,tm,bt,ver=0,snap={},ssnap='',MD=null,MR=[],PS=[];
+var DP=['নিজের','মায়ের','স্ত্রীর','লিমনের'],PL=DP;
+var S={lists:[],cur:'',theme:'',su:0,dead:{},persons:DP.slice()},CFG={key:'',name:'',linked:false},LK='hisab-cfg',API='https://script.google.com/macros/s/AKfycbz6KT3QjpMp9PDwJA3Yxu1IsaDIRlIq0WVQ0V8IFsAB-xbpjxlcgZKOyVypl0VNqCay/exec',ready=false,dirty=false,touched=false,busy=false,tm,bt,ver=0,snap={},ssnap='',MD=null,MR=[],PS=[];
 var PF={p:true,c:true,w:true,d:true};
 var $=function(i){return document.getElementById(i)};
 function uid(){return Math.random().toString(36).slice(2,9)}
@@ -118,9 +130,11 @@ function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+
 function dtxt(s){var p=String(s).split('-');return p.length<3?'':tb(p[2]+'-'+p[1]+'-'+p[0].slice(2))}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2400)}
 function blank(L){return{id:uid(),name:'',days:L?L.days:'',per:'',qty:'',qm:false,price:''}}
-function newList(){var L={id:uid(),title:'Full Course',pk:0,pn:'',date:today(),days:10,com:0,rows:[],u:0};for(var i=0;i<5;i++)L.rows.push(blank(L));return L}
+function newList(){var c0=S.lists.filter(function(x){return x.id===S.cur})[0],L={id:uid(),title:'Full Course',person:c0?c0.person:S.persons[0],date:today(),days:10,com:0,rows:[],u:0};for(var i=0;i<5;i++)L.rows.push(blank(L));return L}
 function cl(){var L=S.lists.filter(function(x){return x.id===S.cur})[0];if(!L){L=S.lists[0]}return L}
-function plabel(L){return L.pk<4?PL[L.pk]:(tidy(L.pn)||'অন্য')}
+function plabel(L){return L.person||'অন্য'}
+function fixL(L){if(L.person===undefined)L.person=L.pk<4?DP[L.pk]:(tidy(L.pn)||'অন্য');return L}
+function ensureP(){S.lists.forEach(function(L){if(L.person&&S.persons.indexOf(L.person)<0)S.persons.push(L.person)})}
 function calc(r){if(!r.qm)r.qty=(r.per===''||r.days==='')?'':Math.ceil(num(r.per)*num(r.days)*100)/100}
 function amt(r){return num(r.qty)*num(r.price)}
 function tots(L){var s=0;L.rows.forEach(function(r){s+=amt(r)});var t=Math.round(s),c=Math.round(t*num(L.com)/100);return{t:t,c:c,b:t-c}}
@@ -134,30 +148,31 @@ function renderTabs(){$('tabs').innerHTML=S.lists.map(function(L){return '<butto
 function rowHtml(L,r,i){var c=function(f){return '<td><input data-f="'+f+'" inputmode="decimal" value="'+bn(r[f])+'"></td>'};
 return '<tr data-r="'+r.id+'"><td class="c">'+tb(i+1)+'</td><td class="nm" data-act="nm">'+(r.name?esc(r.name):'<span class="ph">নাম লিখুন…</span>')+'</td>'+c('days')+c('per')+c('qty')+c('price')+'<td class="amt">'+(r.name||r.price!==''?bn(rd(amt(r))):'')+'</td><td class="x"><button type="button" data-act="del" aria-label="সারি মুছুন">✕</button></td></tr>'}
 function render(){var L=cl();if(!L){L=newList();S.lists.push(L)}S.cur=L.id;renderTabs();
-$('tP').innerHTML=POPT.map(function(o,i){return '<option value="'+i+'"'+(i===L.pk?' selected':'')+'>'+o+'</option>'}).join('');$('tN').hidden=L.pk!==4;$('tN').value=L.pn;$('tT').value=L.title;$('tD').value=L.date;$('tDy').value=bn(L.days);
+$('tP').innerHTML=S.persons.map(function(p){return '<option'+(p===L.person?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'<option value="__new">＋ নতুন নাম যোগ করুন</option><option value="__mng">✏ নাম বদলান / বাদ দিন</option>';$('tT').value=L.title;$('tD').value=L.date;$('tDy').value=bn(L.days);
 $('sh').innerHTML='<div class="ttl"><div class="d">'+dtxt(L.date)+'</div><h2>'+esc(L.title)+' ('+esc(plabel(L))+')</h2></div><div class="tw"><table class="xl"><thead><tr><th>নং</th><th>ঔষধ</th><th>দিন</th><th>প্রতিদিনের পরিমাণ</th><th>পরিমাণ (পিস)</th><th>মূল্য (প্রতি পিস)</th><th>টাকা</th><th></th></tr></thead><tbody>'+L.rows.map(function(r,i){return rowHtml(L,r,i)}).join('')+'</tbody><tfoot><tr class="t1"><td colspan="6" class="r a">মোট টাকা</td><td class="a r" id="tt"></td><td></td></tr><tr class="t2"><td colspan="6" class="r"><input id="cm" inputmode="decimal" value="'+bn(L.com||'')+'"> % কমিশন =</td><td class="r" id="tc"></td><td></td></tr><tr class="t3"><td colspan="6" class="r">মোট বিল</td><td class="r" id="tbl"></td><td></td></tr><tr><td colspan="8" id="tw"></td></tr></tfoot></table></div>';
 foot()}
 function foot(){var L=cl(),x=tots(L);$('tt').textContent=tb(x.t);$('tc').textContent=tb(x.c);$('tbl').textContent=tb(x.b);$('tw').innerHTML='কথায়: <b>'+(x.b>0?wd(x.b):'')+'</b>'}
 
 // ---------- সেভ, বদল ধরা, মেলানো ----------
-function snapAll(){snap={};S.lists.forEach(function(L){var c=Object.assign({},L);delete c.u;snap[L.id]=JSON.stringify(c)});ssnap=S.theme}
+function snapAll(){snap={};S.lists.forEach(function(L){var c=Object.assign({},L);delete c.u;snap[L.id]=JSON.stringify(c)});ssnap=S.theme+'|'+S.persons.join(',')}
 function detect(){var now=Date.now(),ch=false,ids={};
 S.lists.forEach(function(L){ids[L.id]=1;var c=Object.assign({},L);delete c.u;var j=JSON.stringify(c);if(snap[L.id]!==j){L.u=now;snap[L.id]=j;ch=true}});
 Object.keys(snap).forEach(function(k){if(!ids[k]){S.dead[k]=now;delete snap[k];ch=true}});
-if(S.theme!==ssnap){ssnap=S.theme;S.su=now;ch=true}
+var sn=S.theme+'|'+S.persons.join(',');if(sn!==ssnap){ssnap=sn;S.su=now;ch=true}
 if(ch)ver++;return ch}
-function dobj(){return{lists:S.lists,theme:S.theme,su:S.su,dead:S.dead}}
-function sigD(d){return JSON.stringify([d.theme||'',d.su||0,(d.lists||[]).map(function(x){return x.id+':'+(x.u||0)}).sort(),Object.keys(d.dead||{}).sort()])}
+function dobj(){return{lists:S.lists,theme:S.theme,persons:S.persons,su:S.su,dead:S.dead}}
+function sigD(d){return JSON.stringify([d.theme||'',(d.persons||[]).join(','),d.su||0,(d.lists||[]).map(function(x){return x.id+':'+(x.u||0)}).sort(),Object.keys(d.dead||{}).sort()])}
 function mergeD(r){var dead=Object.assign({},S.dead);Object.keys(r.dead||{}).forEach(function(k){if((dead[k]||0)<r.dead[k])dead[k]=r.dead[k]});
 var m={};S.lists.concat(r.lists||[]).forEach(function(x){var o=m[x.id];if(!o||(x.u||0)>(o.u||0))m[x.id]=x});
 S.lists=Object.keys(m).map(function(k){return m[k]}).filter(function(x){return !((dead[x.id]||0)>(x.u||0))});
-if((r.su||0)>(S.su||0)){S.theme=r.theme||'';S.su=r.su}S.dead=dead}
+if((r.su||0)>(S.su||0)){S.theme=r.theme||'';if(r.persons&&r.persons.length)S.persons=r.persons.slice();S.su=r.su}S.dead=dead;S.lists.forEach(fixL);ensureP()}
 function hid(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'n'+(h>>>0).toString(36)}
 function sk(key){return 'hisab-d-'+hid(key||'')}
-function persist(){try{localStorage.setItem(sk(CFG.key),JSON.stringify({d:{lists:S.lists,theme:S.theme,su:S.su,dead:S.dead,cur:S.cur},dirty:dirty,t:touched}));localStorage.setItem(LK,JSON.stringify(CFG))}catch(e){}}
+function persist(){try{localStorage.setItem(sk(CFG.key),JSON.stringify({d:{lists:S.lists,theme:S.theme,persons:S.persons,su:S.su,dead:S.dead,cur:S.cur},dirty:dirty,t:touched}));localStorage.setItem(LK,JSON.stringify(CFG))}catch(e){}}
 function readStore(){var r=null;try{r=JSON.parse(localStorage.getItem(sk(CFG.key)))}catch(e){}
-S.lists=[];S.theme='';S.su=0;S.dead={};S.cur='';dirty=false;touched=false;
-if(r&&r.d){S.lists=r.d.lists||[];S.theme=r.d.theme||'';S.su=r.d.su||0;S.dead=r.d.dead||{};S.cur=r.d.cur||'';dirty=!!r.dirty;touched=!!r.t}
+S.lists=[];S.theme='';S.su=0;S.dead={};S.cur='';S.persons=DP.slice();dirty=false;touched=false;
+if(r&&r.d){S.lists=r.d.lists||[];S.theme=r.d.theme||'';S.su=r.d.su||0;S.dead=r.d.dead||{};S.cur=r.d.cur||'';if(r.d.persons&&r.d.persons.length)S.persons=r.d.persons.slice();dirty=!!r.dirty;touched=!!r.t}
+S.lists.forEach(fixL);ensureP();
 if(!S.lists.length){var n=newList();S.lists.push(n);S.cur=n.id}}
 function setStatus(t){$('st').textContent=t}
 function status(){setStatus(!CFG.key?'ℹ শুধু এই ডিভাইসে সংরক্ষিত। ⚙ চেপে গোপন কোড দিয়ে প্রবেশ করুন':!navigator.onLine?'⚠ অফলাইন — বদল জমা আছে, নেট পেলে সিংক হবে':dirty?'সিংক বাকি…':'✓ '+(CFG.name||'')+' · গুগল শিটে সংরক্ষিত')}
@@ -165,7 +180,7 @@ function save(){if(!ready)return;if(!detect())return;dirty=true;touched=true;per
 function api(a,x){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.key,action:a},x||{}))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ব্যর্থ');return j})}
 function theme(){var r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');$('th').textContent=S.theme==='dark'?'🌙':S.theme==='light'?'☀️':'🌓'}
 function init(){theme();render();ready=true;status()}
-function applyS(r){S.lists=r.lists||[];S.theme=r.theme||'';S.su=r.su||0;S.dead=r.dead||{};snapAll();dirty=false;ready=false;init()}
+function applyS(r){S.lists=r.lists||[];S.theme=r.theme||'';S.su=r.su||0;S.dead=r.dead||{};S.persons=(r.persons&&r.persons.length)?r.persons.slice():DP.slice();S.lists.forEach(fixL);ensureP();snapAll();dirty=false;ready=false;init()}
 function sync(){if(!CFG.key||!navigator.onLine||busy||!ready)return;busy=true;setStatus('সিংক হচ্ছে…');if(detect())persist();var v0=ver;
 api('get').then(function(j){var r=j.data||{},first=!CFG.linked,has=(r.lists||[]).length;
 if(first&&has&&(!touched||!confirm('এই ডিভাইসের তালিকা দিয়ে গুগল শিটের তালিকা বদলে দেবেন?\n\nOK = এই ডিভাইসের তালিকা রাখুন\nCancel = গুগল শিটের তালিকা নিন'))){applyS(r);return}
@@ -192,8 +207,7 @@ $('sh').addEventListener('click',function(e){var a=e.target.closest('[data-act]'
 if(a.dataset.act==='nm')openMd(r.id);else if(a.dataset.act==='del'){var L=cl();L.rows=L.rows.filter(function(x){return x!==r});if(!L.rows.length)L.rows.push(blank(L));render();save()}});
 
 // ---------- তালিকার উপরের ঘর ----------
-$('tP').addEventListener('change',function(){cl().pk=+this.value;render();save()});
-$('tN').addEventListener('input',function(){cl().pn=this.value;renderTabs();$('sh').querySelector('h2').textContent=cl().title+' ('+plabel(cl())+')';save()});
+$('tP').addEventListener('change',function(){var v=this.value;if(v==='__new'){var n=tidy(prompt('নতুন ব্যক্তির নাম:')||'');if(n){if(S.persons.indexOf(n)<0)S.persons.push(n);cl().person=n}render();save();return}if(v==='__mng'){render();openMm();return}cl().person=v;render();save()});
 $('tT').addEventListener('input',function(){cl().title=this.value;$('sh').querySelector('h2').textContent=cl().title+' ('+plabel(cl())+')';save()});
 $('tD').addEventListener('change',function(){cl().date=this.value||today();render();save()});
 $('tDy').addEventListener('input',function(){cl().days=this.value.trim()===''?'':num(this.value);save()});
@@ -232,16 +246,50 @@ $('pm').hidden=true;render();save();toast(tb(n)+' টি ঔষধ যোগ হ
 
 // ---------- A4 প্রিন্ট ----------
 function pfSet(){$('fP').checked=PF.p;$('fC').checked=PF.c;$('fW').checked=PF.w;$('fD').checked=PF.d}
-$('bPrint').addEventListener('click',function(){pfSet();$('pp').hidden=false});
+var PM='cur',CB=null;
+$('bPrint').addEventListener('click',function(){PM='cur';pfSet();$('fD').parentElement.hidden=false;$('pp').hidden=false});
 $('pcl').addEventListener('click',function(){$('pp').hidden=true});
 $('pp').addEventListener('click',function(e){var p=e.target.closest('[data-pre]');if(!p)return;var v=p.dataset.pre.split(',');PF.p=v[0]==='1';PF.c=v[1]==='1';pfSet()});
-$('pGo').addEventListener('click',function(){PF={p:$('fP').checked,c:$('fC').checked&&$('fP').checked,w:$('fW').checked,d:$('fD').checked};var L=cl(),x=tots(L),n=0;
-var rows=L.rows.filter(function(r){return r.name}).map(function(r){n++;return '<tr><td style="text-align:center">'+tb(n)+'</td><td>'+esc(r.name)+'</td>'+(PF.d?'<td class="r">'+bn(r.days)+'</td><td class="r">'+bn(r.per)+'</td>':'')+'<td class="r">'+bn(r.qty)+'</td>'+(PF.p?'<td class="r">'+bn(r.price)+'</td><td class="r">'+bn(rd(amt(r)))+'</td>':'')+'</tr>'}).join('');
-var cs=2+(PF.d?2:0)+1+(PF.p?1:0),h='<tr><th>নং</th><th>ঔষধ</th>'+(PF.d?'<th>দিন</th><th>প্রতিদিনের পরিমাণ</th>':'')+'<th>পরিমাণ (পিস)</th>'+(PF.p?'<th>মূল্য (প্রতি পিস)</th><th>টাকা</th>':'')+'</tr>',ft='';
-if(PF.p){ft+='<tr class="t1"><td colspan="'+cs+'" class="r a">মোট টাকা</td><td class="r a">'+tb(x.t)+'</td></tr>';if(PF.c)ft+='<tr class="t2"><td colspan="'+cs+'" class="r">'+bn(L.com||0)+' % কমিশন =</td><td class="r">'+tb(x.c)+'</td></tr><tr class="t3"><td colspan="'+cs+'" class="r">মোট বিল</td><td class="r">'+tb(x.b)+'</td></tr>'}
-var wdt=PF.p&&PF.w?'<p>কথায়: <b>'+wd(PF.c?x.b:x.t)+'</b></p>':'';
-$('pr').innerHTML='<div class="d">'+dtxt(L.date)+'</div><h2>'+esc(L.title)+' ('+esc(plabel(L))+')</h2><table><thead>'+h+'</thead><tbody>'+rows+'</tbody><tfoot>'+ft+'</tfoot></table>'+wdt;
-$('pp').hidden=true;setTimeout(function(){window.print()},50)});
+function docPrint(o){var p=PF.p,d=!o.combo&&PF.d,n=0,ex=o.combo?'<td></td>':'';
+var rows=o.rows.map(function(r){n++;return '<tr><td style="text-align:center">'+tb(n)+'</td><td>'+esc(r.name)+'</td>'+(d?'<td class="r">'+bn(r.days)+'</td><td class="r">'+bn(r.per)+'</td>':'')+'<td class="r">'+bn(r.qty)+'</td>'+(p?'<td class="r">'+bn(r.price)+'</td><td class="r">'+bn(rd(num(r.qty)*num(r.price)))+'</td>':'')+(o.combo?'<td>'+esc(r.who||'')+'</td>':'')+'</tr>'}).join('');
+var cs=2+(d?2:0)+1+(p?1:0),h='<tr><th>নং</th><th>ঔষধ</th>'+(d?'<th>দিন</th><th>প্রতিদিনের পরিমাণ</th>':'')+'<th>পরিমাণ (পিস)</th>'+(p?'<th>মূল্য (প্রতি পিস)</th><th>টাকা</th>':'')+(o.combo?'<th>কার জন্য</th>':'')+'</tr>',ft='';
+if(p){ft+='<tr class="t1"><td colspan="'+cs+'" class="r a">মোট টাকা</td><td class="r a">'+tb(o.t)+'</td>'+ex+'</tr>';if(PF.c)ft+='<tr class="t2"><td colspan="'+cs+'" class="r">'+bn(o.com||0)+' % কমিশন =</td><td class="r">'+tb(o.c)+'</td>'+ex+'</tr><tr class="t3"><td colspan="'+cs+'" class="r">মোট বিল</td><td class="r">'+tb(o.b)+'</td>'+ex+'</tr>'}
+var wdt=p&&PF.w?'<p>কথায়: <b>'+wd(PF.c?o.b:o.t)+'</b></p>':'';
+$('pr').innerHTML='<div class="d">'+o.date+'</div><h2>'+esc(o.title)+'</h2><table><thead>'+h+'</thead><tbody>'+rows+'</tbody><tfoot>'+ft+'</tfoot></table>'+wdt;
+$('pp').hidden=true;setTimeout(function(){window.print()},50)}
+$('pGo').addEventListener('click',function(){PF={p:$('fP').checked,c:$('fC').checked&&$('fP').checked,w:$('fW').checked,d:$('fD').checked};
+if(PM==='combo'){docPrint({combo:true,date:dtxt(today()),title:'একসাথে কেনা ('+tb(CB.names)+' টি তালিকা)',rows:CB.rows.map(function(o){return{name:o.name,qty:o.qty,price:o.price,who:o.whoT}}),com:CB.com,t:CB.t,c:CB.c,b:CB.b});return}
+var L=cl(),x=tots(L);docPrint({combo:false,date:dtxt(L.date),title:L.title+' ('+plabel(L)+')',rows:L.rows.filter(function(r){return r.name}),com:L.com,t:x.t,c:x.c,b:x.b})});
+
+// ---------- ব্যক্তির নাম বদলান / বাদ দিন ----------
+function cnt(p){return S.lists.filter(function(L){return L.person===p}).length}
+function showMm(){$('mml').innerHTML=S.persons.map(function(p,i){return '<div class="r2" style="margin-bottom:2px" data-i="'+i+'"><input value="'+esc(p)+'" data-pn aria-label="নাম"><button class="btn alt" data-ren type="button" style="flex:0 0 auto">✔ বদলান</button><button class="btn alt" data-del type="button" style="flex:0 0 auto;color:var(--dg)">✕ বাদ</button></div><div class="mu" style="margin:0 0 8px">'+tb(cnt(p))+' টি তালিকা আছে</div>'}).join('')}
+function openMm(){showMm();$('mm').hidden=false}
+$('mml').addEventListener('click',function(e){var r=e.target.closest('[data-i]');if(!r)return;var i=+r.dataset.i,old=S.persons[i];
+if(e.target.dataset.ren!==undefined){var n=tidy(r.querySelector('[data-pn]').value);if(!n){toast('নাম লিখুন');return}if(n!==old&&S.persons.indexOf(n)>=0){toast('এই নাম আগে থেকেই আছে');return}S.persons[i]=n;S.lists.forEach(function(L){if(L.person===old)L.person=n});render();showMm();save();toast('নাম বদলেছে')}
+else if(e.target.dataset.del!==undefined){var c=cnt(old);if(c&&confirm(tb(c)+' টি তালিকা আছে। তালিকাগুলোও মুছে ফেলবেন?\n\nOK = তালিকাসহ মুছুন\nCancel = তালিকা রেখে নাম "অন্য" করুন')){S.lists=S.lists.filter(function(L){return L.person!==old})}else{S.lists.forEach(function(L){if(L.person===old)L.person='অন্য'})}
+S.persons.splice(i,1);if(S.persons.indexOf('অন্য')<0&&S.lists.some(function(L){return L.person==='অন্য'}))S.persons.push('অন্য');if(!S.persons.length)S.persons=['নিজের'];render();showMm();save();toast('বাদ দেওয়া হয়েছে')}});
+$('mmA').addEventListener('click',function(){var n=tidy($('mmN').value);if(!n)return;if(S.persons.indexOf(n)>=0){toast('এই নাম আগে থেকেই আছে');return}S.persons.push(n);$('mmN').value='';render();showMm();save()});
+$('mmX').addEventListener('click',function(){$('mm').hidden=true});
+
+// ---------- একসাথে কয়েকজনের কেনা ----------
+function cmLists(){return S.lists.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
+function openCm(){var seen={};$('cml').innerHTML=cmLists().map(function(L){var first=!seen[L.person];seen[L.person]=1;return '<label class="rs"><span><input type="checkbox" data-id="'+L.id+'"'+(first?' checked':'')+'> <b>'+esc(plabel(L))+'</b> · '+dtxt(L.date)+'<br><small>'+esc(L.title)+' · '+tb(L.rows.filter(function(r){return r.name}).length)+' টি ঔষধ</small></span></label>'}).join('')||'<div class="mu">কোনো তালিকা নেই</div>';$('cmC').value=bn(cl().com||'');$('cmo').hidden=false;cmCalc()}
+function cmCalc(){var ids={};document.querySelectorAll('#cml input:checked').forEach(function(c){ids[c.dataset.id]=1});var m={},ord=[];
+cmLists().filter(function(L){return ids[L.id]}).reverse().forEach(function(L){L.rows.forEach(function(r){if(!r.name)return;var k=r.name.toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]/g,'')||r.name,o=m[k];if(!o){o=m[k]={name:r.name,qty:0,price:'',who:{}};ord.push(k)}o.qty+=num(r.qty);if(num(r.price))o.price=num(r.price);o.who[plabel(L)]=(o.who[plabel(L)]||0)+num(r.qty)})});
+var rows=ord.map(function(k){var o=m[k];o.qty=rd(o.qty);o.whoT=Object.keys(o.who).map(function(p){return p+' '+bn(rd(o.who[p]))}).join(', ');return o}).sort(function(a,b){return a.name<b.name?-1:1});
+var s=0;rows.forEach(function(o){s+=num(o.qty)*num(o.price)});var t=Math.round(s),com=Math.min(100,num($('cmC').value)),c=Math.round(t*com/100);
+CB={rows:rows,t:t,c:c,b:t-c,com:com,names:Object.keys(ids).length};
+$('cmT').innerHTML=rows.length?'<div class="tw" style="margin:8px 0"><table class="xl" style="min-width:0"><thead><tr><th>ঔষধ</th><th>পরিমাণ</th><th>মূল্য</th><th>টাকা</th></tr></thead><tbody>'+rows.map(function(o){return '<tr><td style="padding:6px 8px">'+esc(o.name)+'<br><small class="mu">'+esc(o.whoT)+'</small></td><td class="amt">'+bn(o.qty)+'</td><td class="amt">'+bn(o.price)+'</td><td class="amt">'+bn(rd(o.qty*num(o.price)))+'</td></tr>'}).join('')+'</tbody><tfoot><tr class="t1"><td colspan="3" class="r a">মোট টাকা</td><td class="a r">'+tb(t)+'</td></tr><tr class="t2"><td colspan="3" class="r">'+bn(com||0)+' % কমিশন =</td><td class="r">'+tb(c)+'</td></tr><tr class="t3"><td colspan="3" class="r">মোট বিল</td><td class="r">'+tb(t-c)+'</td></tr></tfoot></table></div><div class="mu">কথায়: <b>'+(t-c>0?wd(t-c):'')+'</b></div>':'<div class="mu">তালিকা বেছে নিন।</div>'}
+$('bCombo').addEventListener('click',openCm);$('cml').addEventListener('change',cmCalc);$('cmC').addEventListener('input',cmCalc);$('cmX').addEventListener('click',function(){$('cmo').hidden=true});
+$('cmAll').addEventListener('click',function(){document.querySelectorAll('#cml input').forEach(function(c){c.checked=true});cmCalc()});
+$('cmNone').addEventListener('click',function(){document.querySelectorAll('#cml input').forEach(function(c){c.checked=false});cmCalc()});
+$('cmPr').addEventListener('click',function(){if(!CB||!CB.rows.length){toast('আগে তালিকা বেছে নিন');return}PM='combo';pfSet();$('fD').parentElement.hidden=true;$('pp').hidden=false});
+$('cmCp').addEventListener('click',function(){if(!CB||!CB.rows.length){toast('আগে তালিকা বেছে নিন');return}var p=$('cmP').checked,o=['ঔষধের তালিকা',''];CB.rows.forEach(function(r,i){o.push((i+1)+'. '+r.name+' - '+r.qty+(p&&r.price?' = ৳'+rd(r.qty*num(r.price)):''))});if(p){o.push('','মোট: ৳'+CB.t);if(CB.com>0){o.push('কমিশন '+CB.com+'%: −৳'+CB.c);o.push('দিতে হবে: ৳'+CB.b)}o.push('('+wd(CB.b)+')')}
+var t=o.join('\n');function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('কপি হয়েছে')}catch(e){toast('কপি করা যায়নি')}a.remove()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('কপি হয়েছে')},fb);else fb()});
+$('cmSv').addEventListener('click',function(){if(!CB||!CB.rows.length){toast('আগে তালিকা বেছে নিন');return}var L=newList();L.title='একসাথে কেনা';L.person='সবার';if(S.persons.indexOf('সবার')<0)S.persons.push('সবার');L.com=CB.com;L.days='';
+L.rows=CB.rows.map(function(o){var r=blank(L);r.name=o.name;r.qty=o.qty;r.qm=true;r.price=o.price;return r});S.lists.push(L);S.cur=L.id;$('cmo').hidden=true;render();save();toast('নতুন তালিকায় রাখা হয়েছে')});
 
 // ---------- সেটিংস, ব্যাকআপ ----------
 $('gr').addEventListener('click',function(){$('sc').hidden=!$('sc').hidden});
@@ -255,7 +303,7 @@ $('bkb').addEventListener('click',function(){if(!CFG.key||!navigator.onLine){toa
 $('rst').addEventListener('click',function(){if(!CFG.key||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('blist').then(function(j){$('rsl').innerHTML=j.list.map(function(b){return '<option value="'+b.id+'">'+b.name.replace(/-(\d\d)$/,' · $1 টা')+'</option>'}).join('')||'<option value="">কোনো ব্যাকআপ নেই</option>';$('rsb').hidden=false},function(e){toast('তালিকা আনা যায়নি: '+e.message)})});
 $('rsg').addEventListener('click',function(){var id=$('rsl').value;if(!id||!confirm('এই ব্যাকআপের তালিকা ফিরিয়ে আনবেন? এখনকার তালিকা বদলে যাবে।'))return;
 api('bget',{id:id}).then(function(j){return api('get').then(function(c){var b=j.data,now=Date.now(),keep={};(b.lists||[]).forEach(function(x){x.u=now;keep[x.id]=1});var dead={};[].concat(S.lists,c.data.lists||[]).forEach(function(x){if(!keep[x.id])dead[x.id]=now});
-S.lists=b.lists||[];S.theme=b.theme||'';S.su=now;S.cur='';S.dead=Object.assign({},S.dead,dead);snapAll();ready=false;init();dirty=true;touched=true;persist();sync()})}).then(function(){toast('ফিরিয়ে আনা হয়েছে')},function(e){toast('ফিরানো যায়নি: '+e.message)})});
+S.lists=b.lists||[];S.theme=b.theme||'';if(b.persons&&b.persons.length)S.persons=b.persons.slice();S.lists.forEach(fixL);ensureP();S.su=now;S.cur='';S.dead=Object.assign({},S.dead,dead);snapAll();ready=false;init();dirty=true;touched=true;persist();sync()})}).then(function(){toast('ফিরিয়ে আনা হয়েছে')},function(e){toast('ফিরানো যায়নি: '+e.message)})});
 
 function load(){try{var c=JSON.parse(localStorage.getItem(LK));if(c&&c.key!==undefined)CFG=Object.assign(CFG,c)}catch(e){}
 readStore();$('ck').value=CFG.key;$('cnm').value=CFG.name||'';snapAll();init();persist();if(!CFG.key)$('sc').hidden=false;sync()}
